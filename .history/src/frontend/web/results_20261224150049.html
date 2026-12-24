@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f9f8">
+  <meta name="description" content="Review your Memory Match game results.">
+  <title>Game Results — Memory Match Game</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/app.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Memory Match Game home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <rect x="8" y="7" width="19" height="25" rx="6" transform="rotate(-9 8 7)"
+              class="mark-card mark-card-back" />
+            <rect x="15" y="8" width="19" height="25" rx="6" class="mark-card mark-card-front" />
+            <path d="M24.5 15.5v10m-5-5h10" class="mark-spark" />
+          </svg>
+        </span>
+        <span class="brand-name">Memory<span>Match</span></span>
+      </a>
+
+      <div class="topbar-actions">
+        <a class="back-link" href="/">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m14 18-6-6 6-6M8 12h12" />
+          </svg>
+          <span>Back to home</span>
+        </a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme"
+          aria-pressed="false" title="Switch theme">
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.6 8.6 0 1 0 20.2 15.4Z" />
+            <path d="M16.5 4.5v4m-2-2h4" />
+          </svg>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="results-page" data-game-results aria-labelledby="page-title">
+        <div class="results-heading">
+          <p class="eyebrow"><span class="eyebrow-line"></span><span data-result-kicker>YOUR FINISH LINE</span></p>
+          <div class="result-complete-badge" data-result-complete hidden>
+            <span aria-hidden="true">✓</span> GAME COMPLETED
+          </div>
+          <h1 id="page-title">
+            <span data-result-title>Congratulations!</span>
+          </h1>
+          <p class="intro" data-results-intro>Finish a game to see your score and stats here.</p>
+        </div>
+
+        <div class="results-card" data-results-card>
+          <div class="results-score-panel">
+            <span class="results-score-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" />
+              </svg>
+            </span>
+            <span class="results-score-label">FINAL SCORE</span>
+            <strong class="results-score-value" data-result-score>x</strong>
+            <span class="results-score-unit">WELL DONE!</span>
+            <span class="score-decoration score-decoration-one" aria-hidden="true">✦</span>
+            <span class="score-decoration score-decoration-two" aria-hidden="true">✳</span>
+          </div>
+
+          <div class="results-content">
+            <p class="results-status" data-result-status role="status" aria-live="polite">
+              Your final stats will appear here after a completed game.
+            </p>
+
+            <div class="results-stat-grid">
+              <article class="result-stat result-stat-player">
+                <span class="result-stat-icon player-stat-icon" aria-hidden="true">✦</span>
+                <div>
+                  <p>PLAYER</p>
+                  <strong data-result-player>—</strong>
+                </div>
+              </article>
+              <article class="result-stat">
+                <span class="result-stat-icon difficulty-stat-icon" aria-hidden="true">◆</span>
+                <div>
+                  <p>DIFFICULTY</p>
+                  <strong data-result-difficulty>—</strong>
+                </div>
+              </article>
+              <article class="result-stat">
+                <span class="result-stat-icon attempts-stat-icon" aria-hidden="true">↻</span>
+                <div>
+                  <p>ATTEMPTS</p>
+                  <strong data-result-attempts>—</strong>
+                </div>
+              </article>
+              <article class="result-stat">
+                <span class="result-stat-icon time-stat-icon" aria-hidden="true">◷</span>
+                <div>
+                  <p>TIME</p>
+                  <strong data-result-time>—</strong>
+                </div>
+              </article>
+              <article class="result-stat">
+                <span class="result-stat-icon pairs-stat-icon" aria-hidden="true">♡</span>
+                <div>
+                  <p>PAIRS MATCHED</p>
+                  <strong data-result-pairs>—</strong>
+                </div>
+              </article>
+            </div>
+
+            <a class="action-button action-primary results-play-again" href="/setup.html">
+              <span class="action-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="m9 6 10 6-10 6V6Z" />
+                </svg>
+              </span>
+              <span>Play Again</span>
+              <svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Made with care <span aria-hidden="true">♥</span> for the <strong>ITI · AI &amp; Machine Learning Track</strong>
+      </p>
+      <span class="footer-divider" aria-hidden="true"></span>
+      <p>Python Programming Final Project</p>
+    </footer>
+  </div>
+</body>
+
+</html>
