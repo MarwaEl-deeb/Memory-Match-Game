@@ -21,7 +21,9 @@ Memory-Match-Game/
 ├── Requirments.txt
 └── src/
     ├── desktop/
+    │   └── main.py          # Tkinter desktop interface
     ├── backend/
+    │   ├── main.ipynb       # Python prototype notebook
     │   └── results.json     # Backend result data
     └── frontend/
         ├── server.js        # Node.js static web server

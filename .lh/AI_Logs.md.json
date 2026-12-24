@@ -3,7 +3,7 @@
     "activeCommit": 0,
     "commits": [
         {
-            "activePatchIndex": 14,
+            "activePatchIndex": 16,
             "patches": [
                 {
                     "date": 1798112055986,
@@ -64,6 +64,14 @@
                 {
                     "date": 1798121667826,
                     "content": "Index: \n===================================================================\n--- \n+++ \n@@ -3,4 +3,29 @@\n **Task 01:** Creating Project Readme\r\n > create readme file to illustrates this project details\r\n \r\n ---\r\n+\r\n+**Task 02:** Creating the main page GUI (Main Menu Web Page)\r\n+> create a main menue oage for memory match game that three buttons Start new game, View leaderborad and exit game button, and add theme switch icon with an interactive design\r\n+\r\n+---\r\n+\r\n+**Task 03:** Creating the Game Setup web page\r\n+> create the second page that for the player to enter its name and shows the game Difficulty level and the Start Game button\r\n+\r\n+---\r\n+\r\n+**Task 04:** Creating the LeaderBoard web page\r\n+> create the lesderborad page that rank the players by score within each difficulty that shows Rank, Player, Attemps, Time, Score\r\n+\r\n+---\r\n+\r\n+**Task 05:** Create the Game Result web page\r\n+> genearte the game results page the contain final score , player name, difficulty level, Number of attempts, time and pairs and the Play again button\r\n+\r\n+---\r\n+\r\n+**Task 06:** Creating the Game main web Page\r\n+> generate the game play page that contain the time, attemps, pairs out of the whole number that decided based on the selected difficulty level, score and the restart and main menue buttons\r\n+\r\n+---\r\n"
+                },
+                {
+                    "date": 1798127071428,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -28,4 +28,7 @@\n **Task 06:** Creating the Game main web Page\r\n > generate the game play page that contain the time, attemps, pairs out of the whole number that decided based on the selected difficulty level, score and the restart and main menue buttons\r\n \r\n ---\r\n+\r\n+**Task 07:** Convert the website into a Desktop App\r\n+> create the web version into desktop version with the same design and smooth buttons and containers\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1798127111445,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -30,5 +30,7 @@\n \r\n ---\r\n \r\n **Task 07:** Convert the website into a Desktop App\r\n-> create the web version into desktop version with the same design and smooth buttons and containers\n\\ No newline at end of file\n+> create the web version into desktop version with the same design and smooth buttons and containers\r\n+\r\n+---\r\n"
                 }
             ],
             "date": 1798112055986,

@@ -29,3 +29,8 @@
 > generate the game play page that contain the time, attemps, pairs out of the whole number that decided based on the selected difficulty level, score and the restart and main menue buttons
 
 ---
+
+**Task 07:** Convert the website into a Desktop App
+> create the web version into desktop version with the same design and smooth buttons and containers
+
+---
