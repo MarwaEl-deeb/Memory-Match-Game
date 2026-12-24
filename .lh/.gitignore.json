@@ -3,7 +3,7 @@
     "activeCommit": 0,
     "commits": [
         {
-            "activePatchIndex": 5,
+            "activePatchIndex": 7,
             "patches": [
                 {
                     "date": 1797722473359,
@@ -28,6 +28,14 @@
                 {
                     "date": 1798126675907,
                     "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,2 +1,2 @@\n-.lh/\r\n-.history/\n\\ No newline at end of file\n+*.lh\r\n+*.history\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1798131642486,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -0,0 +1,2 @@\n+.history/\r\n+.hl/\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1798131716873,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,4 +1,2 @@\n .history/\r\n-.hl/\n-*.lh\r\n-*.history\n\\ No newline at end of file\n+.hl/\n\\ No newline at end of file\n"
                 }
             ],
             "date": 1797722473359,
