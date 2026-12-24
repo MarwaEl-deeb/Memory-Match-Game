@@ -11,6 +11,24 @@
 
 The project focuses on creating a clear and enjoyable game experience with multiple difficulty levels, performance statistics, a scoring system, and a leaderboard.
 
+## 🗂️ Project Structure
+
+```text
+Memory-Match-Game/
+├── .gitignore
+├── AI_Logs.md
+├── README.md
+├── Requirments.txt
+└── src/
+    ├── desktop/
+    ├── backend/
+    └── frontend/
+        └── web/
+            └── static/
+                ├── css/
+                └── js/
+```
+
 ## 💡 The Main Idea
 
 At the beginning of the game, all cards are hidden. The player reveals **two cards at a time** and tries to find matching pairs.
@@ -26,13 +44,9 @@ At the beginning of the game, all cards are hidden. The player reveals **two car
 - 🏠 **Main Menu** — Start a new game, view the leaderboard, or exit.
 - 👤 **Player Information** — Enter a player name before starting.
 - 🎚️ **Difficulty Levels** — Choose between Easy, Medium, and Hard.
-- 🃏 **Card Matching** — Reveal cards and find matching pairs.
-- 📊 **Game Statistics** — Track attempts, matched pairs, remaining pairs, elapsed time, and score.
-- 🏆 **Scoring System** — Earn a score based on game performance.
-- 🎉 **Game Results** — View the final result after completing the game.
-- 💾 **Saved Results** — Keep completed game results available after reopening the application.
-- 🥇 **Leaderboard** — Compare player results within each difficulty level.
-- 🔁 **Game Controls** — Restart, return to the main menu, play again, or exit.
+- 🖥️ **Web and Desktop Interfaces** — Use the responsive website or native Tkinter screens.
+- 🃏 **Game Screen** — A prepared interface for the Python gameplay implementation.
+- 📊 **Statistics, Results, and Leaderboard Screens** — UI placeholders ready for gameplay and history integration.
 
 ## 🎮 Difficulty Levels
 
@@ -62,17 +76,65 @@ At the beginning of the game, all cards are hidden. The player reveals **two car
 - ⏱️ Track player performance using time, attempts, and score.
 - 🏅 Allow players to compare their results through a leaderboard.
 
+## 🌐 Run the Web Interface
+
+The responsive web interface is served by Node.js; no third-party
+packages are needed:
+
+```powershell
+node src/frontend/server.js
+```
+
+Then open <http://127.0.0.1:8000>. Choose **Start New Game** to enter a player
+name and select a difficulty. The game screen is currently a frontend design
+placeholder; gameplay will be connected to the Python implementation later.
+
+The leaderboard is currently a design placeholder. Existing browser history
+under `memory-match-results` is cleared, and scores will be added later when
+gameplay is connected.
+
+When gameplay is connected, it can automatically open the results page by
+dispatching a browser event with a completed result:
+
+```js
+window.dispatchEvent(new CustomEvent("memory-match:complete", { detail: result }));
+```
+
+The frontend stores that result in session storage under
+`memory-match-last-result` and navigates to the results page. The object must
+contain `playerName`, `difficulty`, `attempts`, `timeSeconds`, `score`,
+`pairsFound`, and `totalPairs`.
+
+The web files and local Node server are in `src/frontend/`. Gameplay is not
+implemented in the frontend; a future Python integration must provide the
+completed-game event and result data.
+
+## 🪟 Run the Desktop Version
+
+The Tkinter desktop interface uses Python's standard library and requires no
+additional packages:
+
+```powershell
+python src/desktop/main.py
+```
+
+It includes the home, setup, game, leaderboard, and results screens and uses
+the website's colors and layout. Native Tkinter widgets may render slightly
+differently from the browser. Gameplay itself remains a placeholder.
+
 ## 📋 Project Requirements
 
-The detailed requirements are documented in [`PROJECT_REQUIREMENTS.txt`](PROJECT_REQUIREMENTS.txt).
+The detailed requirements are documented in [`Requirments.txt`](Requirments.txt).
 
 This document is intended to be reviewed, completed, and updated as the project requirements are finalized.
 
 ## 🚧 Project Status
 
-**Current Stage:** Planning & Requirements Definition
+**Current Stage:** Web screens and Tkinter desktop interface; gameplay is pending
 
-> 📌 This repository currently contains project documentation only. The application implementation will be added later.
+> 📌 Both interfaces provide the menu, setup, game screen, leaderboard, and
+> results UI. Card matching, scoring, and completed-game persistence are not
+> implemented yet.
 
 ---
 
