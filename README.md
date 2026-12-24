@@ -18,7 +18,7 @@ Memory-Match-Game/
 ├── .gitignore
 ├── AI_Logs.md
 ├── README.md
-├── Requirments.txt
+├── Requirments.txt        # Python package dependencies (currently none)
 └── src/
     ├── desktop/
     │   └── main.py          # Tkinter desktop interface
@@ -66,6 +66,21 @@ At the beginning of the game, all cards are hidden. The player reveals **two car
 | 🟢 Easy | 3 × 4 | 6 |
 | 🟡 Medium | 4 × 4 | 8 |
 | 🔴 Hard | 4 × 6 | 12 |
+
+## 📦 Install Dependencies
+
+The Python desktop app uses only Python standard-library modules, and the web
+server uses Node.js built-ins. There are no third-party packages to download
+currently. From the project root, run:
+
+```powershell
+python -m pip install -r Requirments.txt
+```
+
+Tkinter is included with standard Windows Python installations. On Linux, if
+Tkinter is missing, install it through the system package manager (for example,
+`sudo apt install python3-tk` on Debian/Ubuntu); it is not installed with pip.
+Node.js is required to run the web interface, but no `npm install` is needed.
 
 ## 📜 Main Game Rules
 
@@ -133,11 +148,11 @@ It includes the home, setup, game, leaderboard, and results screens and uses
 the website's colors and layout. Native Tkinter widgets may render slightly
 differently from the browser. Gameplay itself remains a placeholder.
 
-## 📋 Project Requirements
+## 📋 Dependency File
 
-The detailed requirements are documented in [`Requirments.txt`](Requirments.txt).
-
-This document is intended to be reviewed, completed, and updated as the project requirements are finalized.
+The pip-compatible dependency list is in
+[`Requirments.txt`](Requirments.txt). No third-party Python packages are
+currently required.
 
 ## 🚧 Project Status
 
