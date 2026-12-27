@@ -1,0 +1,22 @@
+{
+    "sourceFile": "src/backend/card.py",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1798361629801,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1798362642713,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -4,8 +4,12 @@\n         self.is_matched = False\r\n         self.is_showen = False\r\n \r\n \r\n+    def match(self):\r\n+        self.is_matched = True\r\n+        self.is_showen = True\r\n+\r\n     def show(self):\r\n         if self.is_showen or self.is_matched:\r\n             return False\r\n \r\n@@ -16,11 +20,4 @@\n         if self.is_matched:\r\n             return\r\n \r\n         self.is_showen = False\r\n-\r\n-    def match(self):\r\n-        self.is_matched = True\r\n-        self.is_showen = True\r\n-\r\n-\r\n-\r\n"
+                }
+            ],
+            "date": 1798361629800,
+            "name": "Commit-0",
+            "content": "class Card:\r\n    def __init__(self, value):\r\n        self.value = value\r\n        self.is_matched = False\r\n        self.is_showen = False\r\n\r\n\r\n    def show(self):\r\n        if self.is_showen or self.is_matched:\r\n            return False\r\n\r\n        self.is_showen = True\r\n        return True\r\n\r\n    def hide(self):\r\n        if self.is_matched:\r\n            return\r\n\r\n        self.is_showen = False\r\n\r\n    def match(self):\r\n        self.is_matched = True\r\n        self.is_showen = True\r\n\r\n\r\n\r\n"
+        }
+    ]
+}
