@@ -1,0 +1,74 @@
+{
+    "sourceFile": "src/backend/test_game.py",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 14,
+            "patches": [
+                {
+                    "date": 1798370330881,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1798370351463,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -6,9 +6,9 @@\n \r\n game = RunningGame(player, \"Easy\")\r\n \r\n print(\"Player:\", player.name)\r\n-print(\"Difficulty:\", game.difficulty)\r\n+print(\"Difficulty:\", game.diff_level)\r\n print(\"Total cards:\", len(game.board.cards))\r\n \r\n print(\"\\nInitial game state:\")\r\n print(game.get_game_state())\r\n"
+                },
+                {
+                    "date": 1798370376451,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -7,9 +7,9 @@\n game = RunningGame(player, \"Easy\")\r\n \r\n print(\"Player:\", player.name)\r\n print(\"Difficulty:\", game.diff_level)\r\n-print(\"Total cards:\", len(game.board.cards))\r\n+print(\"Total cards:\", len(game.game.cards))\r\n \r\n print(\"\\nInitial game state:\")\r\n print(game.get_game_state())\r\n \r\n"
+                },
+                {
+                    "date": 1798370382689,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -7,9 +7,9 @@\n game = RunningGame(player, \"Easy\")\r\n \r\n print(\"Player:\", player.name)\r\n print(\"Difficulty:\", game.diff_level)\r\n-print(\"Total cards:\", len(game.game.cards))\r\n+print(\"Total cards:\", len(game.cards))\r\n \r\n print(\"\\nInitial game state:\")\r\n print(game.get_game_state())\r\n \r\n"
+                },
+                {
+                    "date": 1798370397537,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -7,9 +7,9 @@\n game = RunningGame(player, \"Easy\")\r\n \r\n print(\"Player:\", player.name)\r\n print(\"Difficulty:\", game.diff_level)\r\n-print(\"Total cards:\", len(game.cards))\r\n+print(\"Total cards:\", len(game.game.cards))\r\n \r\n print(\"\\nInitial game state:\")\r\n print(game.get_game_state())\r\n \r\n"
+                },
+                {
+                    "date": 1798370490220,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,29 +1,36 @@\n \r\n from player import Player\r\n from running_game import RunningGame\r\n \r\n+\r\n+# Create a player\r\n player = Player(\"Marwa\")\r\n \r\n-game = RunningGame(player, \"Easy\")\r\n+# Start a new game\r\n+running_game = RunningGame(player, \"Easy\")\r\n \r\n print(\"Player:\", player.name)\r\n-print(\"Difficulty:\", game.diff_level)\r\n-print(\"Total cards:\", len(game.game.cards))\r\n+print(\"Difficulty:\", running_game.difficulty)\r\n+print(\"Total cards:\", len(running_game.game.cards))\r\n \r\n print(\"\\nInitial game state:\")\r\n-print(game.get_game_state())\r\n+print(running_game.get_game_state())\r\n \r\n-# Reveal the first card\r\n-response = game.reveal_card(0)\r\n+\r\n+# Reveal the first card (row 0, column 0)\r\n+response = running_game.reveal_card(0, 0)\r\n print(\"\\nFirst selection:\", response)\r\n \r\n-# Reveal a second card\r\n-response = game.reveal_card(1)\r\n+\r\n+# Reveal the second card (row 0, column 1)\r\n+response = running_game.reveal_card(0, 1)\r\n print(\"\\nSecond selection:\", response)\r\n \r\n-# If the cards do not match, hide them\r\n+\r\n+# If the cards don't match, hide them\r\n if response[\"status\"] == \"mismatch\":\r\n-    game.hide_mismatched_cards()\r\n+    running_game.hide_mismatched_cards()\r\n+    print(\"\\nMismatched cards have been hidden.\")\r\n \r\n print(\"\\nUpdated game state:\")\r\n-print(game.get_game_state())\r\n+print(running_game.get_game_state())\r\n"
+                },
+                {
+                    "date": 1798370516863,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -9,9 +9,9 @@\n # Start a new game\r\n running_game = RunningGame(player, \"Easy\")\r\n \r\n print(\"Player:\", player.name)\r\n-print(\"Difficulty:\", running_game.difficulty)\r\n+print(\"Difficulty:\", running_game.diff_level)\r\n print(\"Total cards:\", len(running_game.game.cards))\r\n \r\n print(\"\\nInitial game state:\")\r\n print(running_game.get_game_state())\r\n"
+                },
+                {
+                    "date": 1798370561822,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -10,9 +10,9 @@\n running_game = RunningGame(player, \"Easy\")\r\n \r\n print(\"Player:\", player.name)\r\n print(\"Difficulty:\", running_game.diff_level)\r\n-print(\"Total cards:\", len(running_game.game.cards))\r\n+print(\"Total cards:\", len(running_game.Game.cards))\r\n \r\n print(\"\\nInitial game state:\")\r\n print(running_game.get_game_state())\r\n \r\n"
+                },
+                {
+                    "date": 1798370661150,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -10,9 +10,9 @@\n running_game = RunningGame(player, \"Easy\")\r\n \r\n print(\"Player:\", player.name)\r\n print(\"Difficulty:\", running_game.diff_level)\r\n-print(\"Total cards:\", len(running_game.Game.cards))\r\n+print(\"Total cards:\", len(running_game.game.cards))\r\n \r\n print(\"\\nInitial game state:\")\r\n print(running_game.get_game_state())\r\n \r\n"
+                },
+                {
+                    "date": 1798370824136,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -32,5 +32,5 @@\n     running_game.hide_mismatched_cards()\r\n     print(\"\\nMismatched cards have been hidden.\")\r\n \r\n print(\"\\nUpdated game state:\")\r\n-print(running_game.get_game_state())\r\n+print(running_game.game_data())\r\n"
+                },
+                {
+                    "date": 1798370873712,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -13,9 +13,9 @@\n print(\"Difficulty:\", running_game.diff_level)\r\n print(\"Total cards:\", len(running_game.game.cards))\r\n \r\n print(\"\\nInitial game state:\")\r\n-print(running_game.get_game_state())\r\n+print(running_game.game_data())\r\n \r\n \r\n # Reveal the first card (row 0, column 0)\r\n response = running_game.reveal_card(0, 0)\r\n"
+                },
+                {
+                    "date": 1798370965021,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -6,9 +6,9 @@\n # Create a player\r\n player = Player(\"Marwa\")\r\n \r\n # Start a new game\r\n-running_game = RunningGame(player, \"Easy\")\r\n+running_game = RunningGame(player, \"Medium\")\r\n \r\n print(\"Player:\", player.name)\r\n print(\"Difficulty:\", running_game.diff_level)\r\n print(\"Total cards:\", len(running_game.game.cards))\r\n"
+                },
+                {
+                    "date": 1798370984071,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -17,14 +17,14 @@\n print(running_game.game_data())\r\n \r\n \r\n # Reveal the first card (row 0, column 0)\r\n-response = running_game.reveal_card(0, 0)\r\n+response = running_game.reveal(0, 0)\r\n print(\"\\nFirst selection:\", response)\r\n \r\n \r\n # Reveal the second card (row 0, column 1)\r\n-response = running_game.reveal_card(0, 1)\r\n+response = running_game.reveal(0, 1)\r\n print(\"\\nSecond selection:\", response)\r\n \r\n \r\n # If the cards don't match, hide them\r\n"
+                },
+                {
+                    "date": 1798371048570,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -16,15 +16,15 @@\n print(\"\\nInitial game state:\")\r\n print(running_game.game_data())\r\n \r\n \r\n-# Reveal the first card (row 0, column 0)\r\n-response = running_game.reveal(0, 0)\r\n+# show the first card (row 0, column 0)\r\n+response = running_game.show(0, 0)\r\n print(\"\\nFirst selection:\", response)\r\n \r\n \r\n-# Reveal the second card (row 0, column 1)\r\n-response = running_game.reveal(0, 1)\r\n+# show the second card (row 0, column 1)\r\n+response = running_game.show(0, 1)\r\n print(\"\\nSecond selection:\", response)\r\n \r\n \r\n # If the cards don't match, hide them\r\n"
+                },
+                {
+                    "date": 1798371097920,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -16,15 +16,15 @@\n print(\"\\nInitial game state:\")\r\n print(running_game.game_data())\r\n \r\n \r\n-# show the first card (row 0, column 0)\r\n-response = running_game.show(0, 0)\r\n+# show_card the first card (row 0, column 0)\r\n+response = running_game.show_card(0, 0)\r\n print(\"\\nFirst selection:\", response)\r\n \r\n \r\n-# show the second card (row 0, column 1)\r\n-response = running_game.show(0, 1)\r\n+# show_card the second card (row 0, column 1)\r\n+response = running_game.show_card(0, 1)\r\n print(\"\\nSecond selection:\", response)\r\n \r\n \r\n # If the cards don't match, hide them\r\n"
+                }
+            ],
+            "date": 1798370330880,
+            "name": "Commit-0",
+            "content": "\r\nfrom player import Player\r\nfrom running_game import RunningGame\r\n\r\nplayer = Player(\"Marwa\")\r\n\r\ngame = RunningGame(player, \"Easy\")\r\n\r\nprint(\"Player:\", player.name)\r\nprint(\"Difficulty:\", game.difficulty)\r\nprint(\"Total cards:\", len(game.board.cards))\r\n\r\nprint(\"\\nInitial game state:\")\r\nprint(game.get_game_state())\r\n\r\n# Reveal the first card\r\nresponse = game.reveal_card(0)\r\nprint(\"\\nFirst selection:\", response)\r\n\r\n# Reveal a second card\r\nresponse = game.reveal_card(1)\r\nprint(\"\\nSecond selection:\", response)\r\n\r\n# If the cards do not match, hide them\r\nif response[\"status\"] == \"mismatch\":\r\n    game.hide_mismatched_cards()\r\n\r\nprint(\"\\nUpdated game state:\")\r\nprint(game.get_game_state())\r\n"
+        }
+    ]
+}

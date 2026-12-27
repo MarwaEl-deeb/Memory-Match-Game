@@ -18,7 +18,7 @@ Memory-Match-Game/
 ├── .gitignore
 ├── AI_Logs.md
 ├── README.md
-├── Requirments.txt        # Python package dependencies (currently none)
+├── Requirments.txt        # Python package dependencies
 └── src/
     ├── desktop/
     │   └── main.py          # Tkinter desktop interface

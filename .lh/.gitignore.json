@@ -1,0 +1,34 @@
+{
+    "sourceFile": ".gitignore",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 4,
+            "patches": [
+                {
+                    "date": 1798360345112,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1798374071883,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,2 +1,3 @@\n .history/\r\n-.hl/\n\\ No newline at end of file\n+.hl/\r\n+.__pycache__/\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1798374087030,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,3 +1,3 @@\n .history/\r\n .hl/\r\n-.__pycache__/\n\\ No newline at end of file\n+backend/__pycache__/\r\n"
+                },
+                {
+                    "date": 1798375808446,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,3 +1,2 @@\n-.history/\r\n-.hl/\r\n-backend/__pycache__/\r\n+.lh/\r\n+.history/\n\\ No newline at end of file\n"
+                },
+                {
+                    "date": 1798376051561,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -1,2 +1,3 @@\n+.history/\r\n .lh/\r\n\\ No newline at end of file\n-.history/\n+backend/__pycache__/\r\n"
+                }
+            ],
+            "date": 1798360345112,
+            "name": "Commit-0",
+            "content": ".history/\r\n.hl/"
+        }
+    ]
+}
