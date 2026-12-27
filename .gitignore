@@ -1,4 +1,3 @@
 .history/
 .lh/
-.hl/
-backend/__pycache__/
+src/backend/__pycache__/
