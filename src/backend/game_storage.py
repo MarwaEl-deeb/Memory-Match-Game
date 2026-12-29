@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 class GameStorage:
-    def __init__(self, f_path = "backend/data/results.json"):
+    def __init__(self, f_path = "src/backend/data/results.json"):
             self.f_path = Path(f_path)
     
     def load_game_result(self):

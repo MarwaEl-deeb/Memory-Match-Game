@@ -20,24 +20,17 @@ Memory-Match-Game/
 ├── README.md
 ├── Requirments.txt        # Python package dependencies
 └── src/
-    ├── desktop/
-    │   └── main.py          # Tkinter desktop interface
     ├── backend/
-    │   ├── main.ipynb       # Python prototype notebook
-    │   └── results.json     # Backend result data
-    └── frontend/
-        ├── server.js        # Node.js static web server
-        └── web/
-            ├── index.html       # Main menu
-            ├── setup.html       # Player and difficulty setup
-            ├── game.html        # Game screen placeholder
-            ├── leaderboard.html # Leaderboard screen
-            ├── results.html     # Game results screen
-            └── static/
-                ├── css/
-                │   └── style.css
-                └── js/
-                    └── app.js   # Shared frontend interactions
+    │   ├── card.py          # Individual card state
+    │   ├── game.py          # Board creation and match logic
+    │   ├── game_result.py   # Completed-game result model
+    │   ├── game_storage.py  # JSON storage and leaderboard sorting
+    │   ├── player.py        # Player name validation
+    │   ├── running_game.py  # Session, timer, attempts, and scoring
+    │   └── data/
+    │       └── results.json # Saved completed-game results
+    └── desktop/
+        └── main.py          # Tkinter desktop app and navigation
 ```
 
 ## 💡 The Main Idea
