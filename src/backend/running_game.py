@@ -116,16 +116,20 @@ class RunningGame:
         return max(0, score)
 
 
-    def finish_game(self):
+    def _finish_game(self):
         if not self.game_completed:
             raise RuntimeError("Game can't be finished before all cards matched.")
 
-        return self.final_result
+        self.end_time = time.monotonic()
+        self.final_result = GameResult(
+                    self.player, self.game_score, self.diff_level, self.attempts, 
+                    self.taken_time, self.game.matched_pairs)
+        
 
     
     def game_data(self):
         return {
-            "player_name": self.player,
+            "player_name": self.player.name,
             "attempts": self.attempts,
             "matched_pairs": self.game.matched_pairs,
             "taken_time": self.taken_time,
@@ -136,7 +140,7 @@ class RunningGame:
             "remaining_pairs": self.game.remaining_pairs,
             "cards": [
                 {
-                    "value": card.value,
+                    "value": card.value if card.is_shown else None,
                     "row": ind // self.game.columns,
                     "column": ind % self.game.columns,
                     "is_matched": card.is_matched,
