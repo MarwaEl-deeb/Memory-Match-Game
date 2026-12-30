@@ -59,11 +59,22 @@ class Game:
             raise IndexError("Invalid card position22")
 
         return self._cards[row * self.columns + column]
+    
 
     def hide_cards(self, row1, column1, row2, column2):
         self.get_card(row1, column1).hide()
         self.get_card(row2, column2).hide()
 
+
+    def check_match(self, row1, column1, row2, column2):
+        card1 = self.get_card(row1, column1)
+        card2 = self.get_card(row2, column2)
+        if card1 is card2:
+            raise ValueError("Choose two different cards")
+        
+        return True if card1.value == card2.value else False
+
+    
     def mark_matched_cards(self, row1, column1, row2, column2):
         card1 = self.get_card(row1, column1)
         card2 = self.get_card(row2, column2)
@@ -77,12 +88,3 @@ class Game:
         card1.match()
         card2.match()
         self._matched_pairs += 1
-
-
-    def check_match(self, row1, column1, row2, column2):
-        card1 = self.get_card(row1, column1)
-        card2 = self.get_card(row2, column2)
-        if card1 is card2:
-            raise ValueError("Choose two different cards.")
-        
-        return True if card1.value == card2.value else False
