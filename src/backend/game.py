@@ -86,7 +86,3 @@ class Game:
             raise ValueError("Choose two different cards.")
         
         return True if card1.value == card2.value else False
-
-
-arr = (1, 2, 3)
-print(arr[2])
