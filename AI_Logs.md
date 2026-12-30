@@ -34,3 +34,7 @@
 > create the web version into desktop version with the same design and smooth buttons and containers
 
 ---
+
+**Task 08:** Player Name Validations
+> What other validaion on name we havev to apply more that (not empty string, at least one charcater, no special chars)
+> ***Change:*** checking for the the max length and the name can't have tabs inside it

@@ -1,7 +1,7 @@
 from game import Game
 import time
 from game_result import GameResult
-
+from player import Player
 class RunningGame:
 
     points = {
@@ -11,7 +11,7 @@ class RunningGame:
     }
 
     def __init__(self, player_name, diff_level):
-        self.player = player_name
+        self.player = Player(player_name)
         self.diff_level = diff_level
         self.attempts = 0
         self.start_time = None
@@ -43,7 +43,7 @@ class RunningGame:
         card.show()
 
         if self.selected_card1 is None:
-            self.first_selection = (row, column)
+            self.selected_card1 = (row, column)
 
             return {"status": "First Card", "attempts": self.attempts, "matched_pairs": self.game.matched_pairs}
 
