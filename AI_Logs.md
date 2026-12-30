@@ -63,10 +63,19 @@
 ---
 
 **Task 11:** Running Game Logic Review
-> ***Prompt:*** Trace my Running Game class and find logic problems based on the game rules..
+> ***Prompt:*** Trace my Running Game class and find logic problems based on the game rules.
 
 > ***Used:*** read-only properties, completed game is_matched check before is_revealed 
 
 > ***Change:*** Saved the player's name instead of the `Player` object, fixed the order of the matched and revealed checks added the attempts, final_result as a property.
+
+---
+
+**Task 12:** Game Storage Logic Review
+> ***Prompt:*** Evaluate my GameStorage class based on the game rules.
+
+> ***Used:*** matching field names, handling of empty, type checking.
+
+> ***Change:*** Updated the field names to player and score, rejected wrong value types, created the data folder if missing
 
 ---
