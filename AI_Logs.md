@@ -79,3 +79,10 @@
 > ***Change:*** Updated the field names to player and score, rejected wrong value types, created the data folder if missing
 
 ---
+
+**Task 13:** Generate code for Game Testing
+> ***Prompt:*** genearte an interactive testing file for the game running.
+
+> ***Change:*** add the new file `test_main.py`
+
+---
