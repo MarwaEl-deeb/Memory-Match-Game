@@ -13,15 +13,22 @@ class RunningGame:
     def __init__(self, player_name, diff_level):
         self.player = Player(player_name)
         self.diff_level = diff_level
+        self.restart()
+
+    def restart(self):
         self.attempts = 0
         self.start_time = None
         self.end_time = None
         self.selected_card1 = None
         self.selected_card2 = None
-        self.game_completed = False
         self.mismatch_pair = None
         self.final_result = None
-        self.game = Game(diff_level)
+        self.game = Game(self.diff_level)
+
+
+    @property
+    def game_completed(self):
+        return self.game.is_game_completed
 
     def show_card(self, row, column):
         if self.game_completed:
