@@ -16,13 +16,13 @@ class RunningGame:
         self.restart()
 
     def restart(self):
-        self.attempts = 0
+        self._attempts = 0
         self.start_time = None
         self.end_time = None
         self.selected_card1 = None
         self.selected_card2 = None
         self.mismatch_pair = False
-        self.final_result = None
+        self._final_result = None
         self.game = Game(self.diff_level)
 
 
@@ -56,7 +56,7 @@ class RunningGame:
             return {"status": "First Card", "attempts": self.attempts, "matched_pairs": self.game.matched_pairs}
 
         self.selected_card2 = (row, column)
-        self.attempts += 1
+        self._attempts += 1
         row1, col1 = self.selected_card1
         row2, col2 = self.selected_card2
 
@@ -92,6 +92,13 @@ class RunningGame:
 
         return True
 
+    @property
+    def attempts(self):
+        return self._attempts
+
+    @property
+    def final_result(self):
+        return self._final_result
 
     @property
     def taken_time(self):
@@ -111,9 +118,9 @@ class RunningGame:
 
     def _finish_game(self):
         self.end_time = time.monotonic()
-        self.final_result = GameResult(
+        self._final_result = GameResult(
                     self.player.name, self.game_score, self.diff_level, self.attempts, 
-                    self.taken_time, self.game.matched_pairs)
+                    self.taken_time, self.game.matched_pairs) 
         
 
     
@@ -121,14 +128,12 @@ class RunningGame:
         return {
             "player_name": self.player.name,
             "attempts": self.attempts,
-            "matched_pairs": self.game.matched_pairs,
             "taken_time": self.taken_time,
             "score": self.game_score,
             "rows": self.game.rows,
             "columns": self.game.columns,
             "difficulty_level": self.diff_level,
-            "game_completed": self.game_completed,
-            "mismatch_pair": self.mismatch_pair,
+            "matched_pairs": self.game.matched_pairs,
             "remaining_pairs": self.game.remaining_pairs,
             "cards": [
                 {
@@ -141,3 +146,4 @@ class RunningGame:
                 for ind, card in enumerate(self.game.cards)
             ]
         }
+    

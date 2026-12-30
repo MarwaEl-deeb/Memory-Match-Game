@@ -61,3 +61,12 @@
 > ***Change:*** A card can't match itself now. Game state is protected, and remaining pairs and completion are calculated.
 
 ---
+
+**Task 11:** Running Game Logic Review
+> ***Prompt:*** Trace my Running Game class and find logic problems based on the game rules..
+
+> ***Used:*** read-only properties, completed game is_matched check before is_revealed 
+
+> ***Change:*** Saved the player's name instead of the `Player` object, fixed the order of the matched and revealed checks added the attempts, final_result as a property.
+
+---
