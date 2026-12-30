@@ -52,3 +52,12 @@
 > ***Change:*** Made value, is_matched and is_shown protected attributes with read-only properties, to prevent accidental changes from outside the class.
 
 ---
+
+**Task 10:** Game Class Review
+> ***Prompt:*** Trace my Game class and find logic problems based on the game rules.
+
+> ***Used:*** The same-card check, read-only properties and calculated values. I kept my own shuffle.
+
+> ***Change:*** A card can't match itself now. Game state is protected, and remaining pairs and completion are calculated.
+
+---
