@@ -1,15 +1,18 @@
 # 🃏 Memory Match Game
 
-> 🎓 **ITI | AI & Machine Learning Track**  
+> 🎓 **ITI | AI & Machine Learning Track**
+>
 > 🐍 **Python Programming Final Project**
 
 ---
 
 ## 📌 Project Overview
 
-**Memory Match Game** is an interactive, single-player card-matching game. The player is presented with a board of hidden cards and must find all matching pairs.
+**Memory Match Game** is an interactive, single-player card-matching game. The player reveals a board of hidden cards and finds every matching pair.
 
-The project focuses on creating a clear and enjoyable game experience with multiple difficulty levels, performance statistics, a scoring system, and a leaderboard.
+The project focuses on a clear and enjoyable game experience with multiple difficulty levels, performance statistics, a scoring system, and a leaderboard.
+
+---
 
 ## 🗂️ Project Structure
 
@@ -27,11 +30,14 @@ Memory-Match-Game/
     │   ├── game_storage.py  # JSON storage and leaderboard sorting
     │   ├── player.py        # Player name validation
     │   ├── running_game.py  # Session, timer, attempts, and scoring
+    │   ├── test_main.py     # Playable command-line interface
     │   └── data/
     │       └── results.json # Saved completed-game results
     └── desktop/
-        └── main.py          # Tkinter desktop app and navigation
+        └── main.py          # Tkinter desktop interface
 ```
+
+---
 
 ## 💡 The Main Idea
 
@@ -43,14 +49,19 @@ At the beginning of the game, all cards are hidden. The player reveals **two car
 
 🎯 **The goal:** Complete the board using as few attempts and as little time as possible while achieving the highest score.
 
+---
+
 ## ✨ Main Features
 
 - 🏠 **Main Menu** — Start a new game, view the leaderboard, or exit.
 - 👤 **Player Information** — Enter a player name before starting.
-- 🎚️ **Difficulty Levels** — Choose between Easy, Medium, and Hard.
-- 🖥️ **Web and Desktop Interfaces** — Use the responsive website or native Tkinter screens.
-- 🃏 **Game Screen** — A prepared interface for the Python gameplay implementation.
-- 📊 **Statistics, Results, and Leaderboard Screens** — UI placeholders ready for gameplay and history integration.
+- 🎚️ **Difficulty Levels** — Choose Easy, Medium, or Hard.
+- 🃏 **Command-Line Gameplay** — Reveal cards and find matching pairs.
+- ⏱️ **Live Statistics** — Track time, attempts, matched pairs, remaining pairs, and score.
+- 📊 **Results and Leaderboard** — Save completed games and rank results by difficulty.
+- 🖥️ **Tkinter Interface** — Native menu, setup, game, leaderboard, and results screens.
+
+---
 
 ## 🎮 Difficulty Levels
 
