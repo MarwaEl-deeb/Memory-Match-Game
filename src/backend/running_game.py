@@ -21,7 +21,7 @@ class RunningGame:
         self.end_time = None
         self.selected_card1 = None
         self.selected_card2 = None
-        self.mismatch_pair = None
+        self.mismatch_pair = False
         self.final_result = None
         self.game = Game(self.diff_level)
 
@@ -38,11 +38,12 @@ class RunningGame:
             return "Wait For Mismatch Cards to Hide"
 
         card = self.game.get_card(row, column)
+        if card.is_matched:
+            return "Card Already Matched"
+        
         if card.is_shown:
             return "Card Already Revealed"
 
-        if card.is_matched:
-            return "Card Already Matched"
 
         if self.start_time is None:
             self.start_time = time.monotonic()
@@ -63,13 +64,9 @@ class RunningGame:
             self.game.mark_matched_cards(row1, col1, row2, col2)
             self.selected_card1 = None
             self.selected_card2 = None
-            if self.game.is_game_completed:
-                self.end_time = time.monotonic()
-                self.game_completed = True
 
-                self.final_result = GameResult(
-                    self.player, self.game_score, self.diff_level, self.attempts, 
-                    self.taken_time, self.game.matched_pairs)
+            if self.game.is_game_completed:
+                self._finish_game()
 
                 return {"status": "game_completed", "result": self.final_result, "attempts": self.attempts, "matched_pairs": self.game.matched_pairs
                 }
@@ -106,23 +103,16 @@ class RunningGame:
 
     @property
     def game_score(self):
-        if self.attempts == 0:
-            return 0
-
-        correct_attemps_points = self.game.pairs_num * self.points[self.diff_level]
-        efficiency = self.game.pairs_num / self.attempts
-        time_penalty = self.taken_time / 10
-        score = round(correct_attemps_points * efficiency - time_penalty)
+        points = self.points[self.diff_level]
+        mis_attempts = self.attempts - self.game.matched_pairs
+        score = (self.game.matched_pairs * points - mis_attempts * (points // 5) - int(self.taken_time))
         return max(0, score)
 
 
     def _finish_game(self):
-        if not self.game_completed:
-            raise RuntimeError("Game can't be finished before all cards matched.")
-
         self.end_time = time.monotonic()
         self.final_result = GameResult(
-                    self.player, self.game_score, self.diff_level, self.attempts, 
+                    self.player.name, self.game_score, self.diff_level, self.attempts, 
                     self.taken_time, self.game.matched_pairs)
         
 
@@ -133,7 +123,9 @@ class RunningGame:
             "attempts": self.attempts,
             "matched_pairs": self.game.matched_pairs,
             "taken_time": self.taken_time,
-            "game_score": self.game_score,
+            "score": self.game_score,
+            "rows": self.game.rows,
+            "columns": self.game.columns,
             "difficulty_level": self.diff_level,
             "game_completed": self.game_completed,
             "mismatch_pair": self.mismatch_pair,
@@ -149,6 +141,3 @@ class RunningGame:
                 for ind, card in enumerate(self.game.cards)
             ]
         }
-
-    
-    
