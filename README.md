@@ -95,39 +95,6 @@ Node.js is required to run the web interface, but no `npm install` is needed.
 - ⏱️ Track player performance using time, attempts, and score.
 - 🏅 Allow players to compare their results through a leaderboard.
 
-## 🌐 Run the Web Interface
-
-The responsive web interface is served by Node.js; no third-party
-packages are needed:
-
-```powershell
-node src/frontend/server.js
-```
-
-Then open <http://127.0.0.1:8000>. Choose **Start New Game** to enter a player
-name and select a difficulty. The game screen is currently a frontend design
-placeholder; gameplay will be connected to the Python implementation later.
-
-The leaderboard is currently a design placeholder. Existing browser history
-under `memory-match-results` is cleared, and scores will be added later when
-gameplay is connected.
-
-When gameplay is connected, it can automatically open the results page by
-dispatching a browser event with a completed result:
-
-```js
-window.dispatchEvent(new CustomEvent("memory-match:complete", { detail: result }));
-```
-
-The frontend stores that result in session storage under
-`memory-match-last-result` and navigates to the results page. The object must
-contain `playerName`, `difficulty`, `attempts`, `timeSeconds`, `score`,
-`pairsFound`, and `totalPairs`.
-
-The web files and local Node server are in `src/frontend/`. Gameplay is not
-implemented in the frontend; a future Python integration must provide the
-completed-game event and result data.
-
 ## 🪟 Run the Desktop Version
 
 The Tkinter desktop interface uses Python's standard library and requires no
