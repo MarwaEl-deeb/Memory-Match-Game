@@ -31,7 +31,7 @@ class RunningGame:
             return "Wait For Mismatch Cards to Hide"
 
         card = self.game.get_card(row, column)
-        if card.is_showen:
+        if card.is_shown:
             return "Card Already Revealed"
 
         if card.is_matched:
@@ -133,7 +133,7 @@ class RunningGame:
                     "row": ind // self.game.columns,
                     "column": ind % self.game.columns,
                     "is_matched": card.is_matched,
-                    "is_showen": card.is_showen
+                    "is_shown": card.is_shown
                 }
                 for ind, card in enumerate(self.game.cards)
             ]

@@ -35,8 +35,20 @@
 
 ---
 
-**Task 08:** Player Name Validations
-> ***Prompt:*** What other validaion on name we havev to apply more that (not empty string, at least one charcater, no special chars).
+**Task 08:** Player Name Validation
+> ***Prompt:*** What other validation should I apply to the player name, besides rejecting empty names, requiring at least one letter and rejecting special characters?
 
+> ***Used:*** The suggestions for a maximum length and for rejecting tabs inside the name.
 
-> ***Change:*** checking for the the max length and the name can't have tabs inside it
+> ***Change:*** Limited names to 15 characters and allowed only letters, numbers and spaces, which also rejects tabs inside the name.
+
+---
+
+**Task 09:** Card Class Design Review
+> ***Prompt:*** Are there any design issues in my Card class implementation?
+
+> ***Used:*** The suggestion to protect the card's state with read-only properties and to fix a misspelled name.
+
+> ***Change:*** Made value, is_matched and is_shown protected attributes with read-only properties, to prevent accidental changes from outside the class.
+
+---
