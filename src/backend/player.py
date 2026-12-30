@@ -20,14 +20,10 @@ class Player:
            raise ValueError("Player name can't be that long")
 
         for ch in name:
-            if not (ch != ' ' or ch.isalnum()) and not name.isprintable():
+            if not (ch == ' ' or ch.isalnum()):
                 raise ValueError("Player name can only contain letters, numbers, and spaces")
 
         if not any(ch.isalpha() for ch in name):
             raise ValueError("Player name must have at least one charachter")
   
         return name
-
-name = input()
-player = Player(name)
-print(name)

@@ -36,5 +36,7 @@
 ---
 
 **Task 08:** Player Name Validations
-> What other validaion on name we havev to apply more that (not empty string, at least one charcater, no special chars)
+> ***Prompt:*** What other validaion on name we havev to apply more that (not empty string, at least one charcater, no special chars).
+
+
 > ***Change:*** checking for the the max length and the name can't have tabs inside it
