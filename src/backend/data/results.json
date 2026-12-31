@@ -1,3 +1,4 @@
+
 [
   {
     "player": "marwa",
@@ -37,6 +38,14 @@
     "diff_level": "Easy",
     "attempts": 12,
     "taken_time": 88.06,
+    "matched_pairs": 6
+  },
+        {
+    "player": "Maroo",
+    "score": 491,
+    "diff_level": "Easy",
+    "attempts": 9,
+    "taken_time": 49.72,
     "matched_pairs": 6
   }
 ]

@@ -46,7 +46,7 @@ class GameStorage:
         for item in results:
             data.append({
                 "player": item.player,
-                "score": item.score,
+                "score": item.score, 
                 "diff_level": item.diff_level,
                 "attempts": item.attempts,
                 "taken_time": item.taken_time,
@@ -56,6 +56,8 @@ class GameStorage:
         self.f_path.parent.mkdir(parents=True, exist_ok=True)
         with self.f_path.open("w", encoding="utf-8") as f:
             json.dump(data, f, indent=2)
+
+
 
     def leaderboard_score(self, difficulty):
 
