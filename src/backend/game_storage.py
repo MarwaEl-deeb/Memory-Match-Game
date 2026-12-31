@@ -3,8 +3,8 @@ import json
 from pathlib import Path
 
 class GameStorage:
-    def __init__(self, f_path =Path(__file__).parent / "data" / "results.json"):
-            self.f_path = Path(f_path)
+    def __init__(self):
+            self.f_path = Path(Path(__file__).parent / "data" / "results.json")
     
     def load_game_result(self):
         if not self.f_path.exists():

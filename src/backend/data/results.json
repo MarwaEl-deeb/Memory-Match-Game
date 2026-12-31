@@ -22,5 +22,21 @@
     "attempts": 13,
     "taken_time": 85.02,
     "matched_pairs": 6
+  },
+  {
+    "player": "Marwa",
+    "score": 439,
+    "diff_level": "Easy",
+    "attempts": 11,
+    "taken_time": 61.59,
+    "matched_pairs": 6
+  },
+  {
+    "player": "Marwa",
+    "score": 392,
+    "diff_level": "Easy",
+    "attempts": 12,
+    "taken_time": 88.06,
+    "matched_pairs": 6
   }
 ]
