@@ -19,9 +19,12 @@ class GameStorage:
             results = []
             for item in json.loads(data):
                 result = GameResult(item["player"], item["score"], item["diff_level"], item["attempts"], item["taken_time"], item["matched_pairs"])
+
+                nums = (result.score, result.attempts, result.taken_time, result.matched_pairs)
                 
-                if not isinstance(result.score, (int, float)):
-                    raise TypeError ("Invalid Score Value")
+                for i in nums:
+                    if not isinstance(result.score, (int, float)):
+                        raise TypeError ("Invalid Score Value")
                 results.append(result)
 
             return results
