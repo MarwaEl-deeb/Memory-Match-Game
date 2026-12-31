@@ -3,6 +3,7 @@ from tkinter import messagebox
 
 import theme
 from main_menu import MainMenu
+from set_up import SetupScreen
 
 HELP_TEXT = (
     "Click two cards to turn them over.\n"
@@ -34,7 +35,7 @@ class MemoryMatchApp(tk.Tk):
         self.show_screen(MainMenu)
 
     def new_game(self):
-        messagebox.showinfo("New game", "This screen is coming later.")
+        self.show_screen(SetupScreen)
 
     def start_game(self, name, level):
         # TODO: connect backend and open the game board

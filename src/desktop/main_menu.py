@@ -16,7 +16,6 @@ class MainMenu(tk.Frame):
         canvas.create_polygon(
             round_rect(2, 2, 418, 384, 22), smooth=True,
             fill=theme.PANEL, outline=theme.BORDER)
-        
         canvas.create_polygon(
             round_rect(4, 4, 416, 100, 20), smooth=True, fill=theme.HEADER)
 
