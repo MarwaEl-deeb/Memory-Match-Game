@@ -1,0 +1,21 @@
+BACKGROUND = "#0D1420"
+PANEL = "#151F2E"
+HEADER = "#1F3150"
+BORDER = "#2A3950"
+
+BUTTON = "#1C293B"
+BUTTON_HOVER = "#26374F"
+ACCENT = "#168C8C"
+ACCENT_HOVER = "#1DA5A5"
+
+CARD_BACK = "#3A587D"
+CARD_FACE = "#F6E7C8"
+
+TEXT = "#EEF3FA"
+MUTED = "#9AAAC0"
+
+TITLE_FONT = ("Segoe UI", 24, "bold")
+HEADER_FONT = ("Segoe UI", 15, "bold")
+BUTTON_FONT = ("Segoe UI", 13, "bold")
+SMALL_FONT = ("Segoe UI", 10)
+CARD_FONT = ("Segoe UI", 22, "bold")
