@@ -13,6 +13,7 @@ class GameStorage:
         try:
             with self.f_path.open("r", encoding="utf-8") as f:
                 data = f.read()
+
             if not data.strip():
                 return []
 
@@ -23,7 +24,7 @@ class GameStorage:
                 nums = (result.score, result.attempts, result.taken_time, result.matched_pairs)
                 
                 for i in nums:
-                    if not isinstance(result.score, (int, float)):
+                    if not isinstance(i, (int, float)):
                         raise TypeError ("Invalid Score Value")
                 results.append(result)
 
