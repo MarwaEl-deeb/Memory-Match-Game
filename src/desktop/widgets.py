@@ -10,6 +10,33 @@ def round_rect(x1, y1, x2, y2, r):
             x1, y2 - r, x1, y2 - r, x1, y1 + r, x1, y1 + r, x1, y1]
 
 
+def draw_rounded_panel(canvas, x1, y1, x2, y2, radius, fill, outline="",
+                       width=1, tags=None):
+    options = {
+        "smooth": True,
+        "fill": fill,
+        "outline": outline,
+        "width": width,
+    }
+    if tags is not None:
+        options["tags"] = tags
+    return canvas.create_polygon(
+        round_rect(x1, y1, x2, y2, radius), **options)
+
+
+def draw_screen_panel(canvas, width, height, header_bottom=72):
+    draw_rounded_panel(
+        canvas, 2, 2, width - 2, height - 2, 22, theme.PANEL,
+        outline=theme.BORDER)
+    draw_rounded_panel(
+        canvas, 4, 4, width - 4, header_bottom, 20, theme.HEADER)
+
+
+def draw_accent_line(canvas, x1, y, x2, width=2):
+    canvas.create_line(x1, y, x2, y, fill=theme.ACCENT, width=width,
+                       capstyle="round")
+
+
 class RoundButton(tk.Canvas):
     """A rounded button usable with the mouse or the keyboard."""
 
@@ -22,9 +49,9 @@ class RoundButton(tk.Canvas):
         self._hover = theme.ACCENT_HOVER if primary else theme.HEADER
         self._outline = theme.ACCENT if primary else theme.BORDER
 
-        self._shape = self.create_polygon(
-            round_rect(2, 2, width - 2, height - 2, 14), smooth=True,
-            fill=self._fill, outline=self._outline, width=2)
+        self._shape = draw_rounded_panel(
+            self, 2, 2, width - 2, height - 2, 14, self._fill,
+            outline=self._outline, width=2)
         self.create_text(width / 2, height / 2, text=text,
                          font=theme.BUTTON_FONT,
                          fill=theme.BACKGROUND if primary else theme.TEXT)

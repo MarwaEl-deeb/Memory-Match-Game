@@ -35,7 +35,7 @@ class RunningGame:
             return "Game Completed"
 
         if  self.mismatch_pair:
-            return "Wait For Mismatch Cards to Hide"
+            return "Wait For mismatched cads to hide"
 
         card = self.game.get_card(row, column)
         if card.is_matched:
@@ -112,7 +112,7 @@ class RunningGame:
     def game_score(self):
         points = self.points[self.diff_level]
         mis_attempts = self.attempts - self.game.matched_pairs
-        score = (self.game.matched_pairs * points - mis_attempts * (points // 5) - int(self.taken_time))
+        score = (self.game.matched_pairs * points - mis_attempts * (points // 5) - int(self.taken_time // 60))
         return max(0, score)
 
 

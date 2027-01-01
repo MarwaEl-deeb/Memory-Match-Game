@@ -1,9 +1,17 @@
 import tkinter as tk
 from tkinter import messagebox
+import sys
+from pathlib import Path
+
+sys.path.append(str(Path(__file__).parent.parent / "backend"))
 
 import theme
 from main_menu import MainMenu
 from set_up import SetupScreen
+from game_screen import GameScreen
+from results_screen import ResultsScreen
+from leaderboard import LeaderboardScreen
+from running_game import RunningGame
 
 HELP_TEXT = (
     "Click two cards to turn them over.\n"
@@ -38,11 +46,17 @@ class MemoryMatchApp(tk.Tk):
         self.show_screen(SetupScreen)
 
     def start_game(self, name, level):
-        # TODO: connect backend and open the game board
-        messagebox.showinfo("Start game", f"{name} - {level}")
+        session = RunningGame(name, level)
+        self.show_screen(
+            lambda parent, app: GameScreen(parent, app, session))
+    
+    def show_results(self, result):
+        self.show_screen(
+            lambda parent, app: ResultsScreen(parent, app, result))
 
     def show_leaderboard(self):
-        messagebox.showinfo("Leaderboard", "This screen is coming later.")
+        self.show_screen(
+                    lambda parent, app: LeaderboardScreen(parent, app))
 
     def show_help(self):
         messagebox.showinfo("How to play", HELP_TEXT)

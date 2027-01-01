@@ -29,9 +29,11 @@ class GameStorage:
                 results.append(result)
 
             return results
-        
+
         except (KeyError, TypeError, ValueError) as error:
-            raise RuntimeError(f"Failed to load game results from {self.f_path}: {error}")
+            raise RuntimeError(
+                f"Failed to load game results from {self.f_path}: {error}"
+            ) from error
 
 
 
