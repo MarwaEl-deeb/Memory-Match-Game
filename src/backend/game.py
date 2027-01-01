@@ -56,7 +56,7 @@ class Game:
             raise ValueError("Card position must be integers")
 
         if (row < 0 or row >= self.rows) or (column < 0 or column >= self.columns):
-            raise IndexError("Invalid card position22")
+            raise IndexError("Invalid card positions")
 
         return self._cards[row * self.columns + column]
     

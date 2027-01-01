@@ -35,7 +35,7 @@ class RunningGame:
             return "Game Completed"
 
         if  self.mismatch_pair:
-            return "Wait For mismatched cads to hide"
+            return "Wait For mismatched cards to hide"
 
         card = self.game.get_card(row, column)
         if card.is_matched:

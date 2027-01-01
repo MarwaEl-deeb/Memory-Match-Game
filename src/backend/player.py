@@ -24,6 +24,6 @@ class Player:
                 raise ValueError("Player name can only contain letters, numbers, and spaces")
 
         if not any(ch.isalpha() for ch in name):
-            raise ValueError("Player name must have at least one charachter")
+            raise ValueError("Player name must have at least one character")
   
         return name
