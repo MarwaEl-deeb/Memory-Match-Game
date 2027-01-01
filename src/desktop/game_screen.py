@@ -31,7 +31,6 @@ class CardButton(tk.Canvas):
             CARD_WIDTH / 2, CARD_HEIGHT / 2, font=theme.CARD_FONT)
         self.bind("<Button-1>", lambda event: command())
         self.hide()
-        self.finish_job = None
 
     def show(self, value, matched=False):
         outline = theme.ACCENT if matched else theme.CARD_FACE
@@ -214,13 +213,9 @@ class GameScreen(tk.Frame):
         self.app.show_results(summary)
         
     def cancel_hide(self):
-        """Cancel the pending mismatch delay and results screen."""
         if self.hide_job is not None:
             self.after_cancel(self.hide_job)
             self.hide_job = None
-        if self.finish_job is not None:
-            self.after_cancel(self.finish_job)
-            self.finish_job = None
 
     def restart(self):
         self.cancel_hide()

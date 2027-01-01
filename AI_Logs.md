@@ -66,7 +66,7 @@
 
 > ***Used:*** AI-generated test scripts and an interactive command line test.
 
-> ***Change:*** Added the test files, including `test_main.py`, and used the errors to fix my code.
+> ***Change:*** Added the test file `test_main.py`, and used the errors to fix my code.
 
 ---
 
