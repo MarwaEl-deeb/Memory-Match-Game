@@ -63,40 +63,55 @@ Leading and trailing spaces are removed before the name is used.
 
 ## 🎯 Scoring System
 
-The base points awarded for one pair depend on the selected difficulty:
+Your score starts at 0. Each matched pair adds points based on the selected
+difficulty:
 
 - 🟢 Easy: 100 points
 - 🟡 Medium: 200 points
 - 🔴 Hard: 300 points
 
-The live and final score is calculated with this formula:
+The live and final score use this formula:
 
 ```text
 score = matched pairs x difficulty points
-        - mismatch attempts x (difficulty points / 5)
-        - completed 30-second intervals
+        - mismatch attempts x (difficulty points // 5)
+        - floor(elapsed seconds / 30)
 ```
 
-`mismatch attempts` is calculated as:
+An attempt is counted when you reveal the second card in a turn. A successful
+attempt matches a pair; a mismatch attempt reveals two different values.
+Therefore:
 
 ```text
-total attempts - matched pairs
+mismatch attempts = total attempts - matched pairs
 ```
 
-The mismatch penalty uses integer division. Time costs 1 point for each
-completed 30-second interval (`floor(elapsed seconds / 30)`); partial intervals
-do not add a penalty. The minimum score is 0, so the score never becomes
-negative.
+The mismatch penalty is one-fifth of the difficulty's pair points, using
+integer division: 20 points on Easy, 40 on Medium, and 60 on Hard. The timer
+starts when you reveal the first card and stops when the last pair is matched.
+Every completed 30-second interval subtracts 1 point; time under the next
+30-second interval does not add another penalty. The score updates as pairs
+are matched, mismatches occur, and time crosses these intervals. It is floored
+at 0 and never becomes negative.
 
-For example, a completed Medium game with 8 matched pairs, 2 mismatches, and
-2 minutes of elapsed time (4 completed 30-second intervals) has:
+For example, on Easy, matching 2 pairs with 1 mismatch in 65 seconds means
+3 total attempts and 2 completed 30-second intervals:
+
+```text
+(2 x 100) - (1 x 20) - 2 = 178 points
+```
+
+On Medium, a completed game with 8 matched pairs, 2 mismatches, and 2 minutes
+of elapsed time (4 completed 30-second intervals) has:
 
 ```text
 (8 x 200) - (2 x 40) - 4 = 1516 points
 ```
 
-An attempt is counted after two different cards are selected. The timer starts
-when the first card is revealed and stops when the final pair is matched.
+This system rewards finding pairs, gives more points for each pair on harder
+boards, and encourages accurate, timely play by reducing points for mismatches
+and elapsed time. The time deduction stays small compared with pair rewards,
+and the zero floor prevents penalties from producing a negative score.
 
 ## 🃏 Attempt and Match Rules
 
