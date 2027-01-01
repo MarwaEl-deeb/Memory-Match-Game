@@ -63,7 +63,7 @@ class SetupScreen(tk.Frame):
                                     theme.CARD_FACE)
 
     def draw_levels(self):
-        self.draw_text(40, 208, "Choose Level", theme.SMALL_FONT,
+        self.draw_text(40, 208, "Choose Difficulty", theme.SMALL_FONT,
                        theme.MUTED)
 
         for index, (level, (rows, columns)) in enumerate(Game.levels.items()):
