@@ -1,2 +1,0 @@
-# No third-party Python packages are currently required.
-# The desktop app uses tkinter and typing from the Python standard library.

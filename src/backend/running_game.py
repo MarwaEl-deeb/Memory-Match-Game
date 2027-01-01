@@ -112,7 +112,7 @@ class RunningGame:
     def game_score(self):
         points = self.points[self.diff_level]
         mis_attempts = self.attempts - self.game.matched_pairs
-        score = (self.game.matched_pairs * points - mis_attempts * (points // 5) - int(self.taken_time // 60))
+        score = (self.game.matched_pairs * points - mis_attempts * (points // 5) - int(self.taken_time //30 ))
         return max(0, score)
 
 

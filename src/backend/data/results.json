@@ -56,14 +56,6 @@
     "matched_pairs": 8
   },
   {
-    "player": "Doha",
-    "score": 771,
-    "diff_level": "Medium",
-    "attempts": 27,
-    "taken_time": 69.3,
-    "matched_pairs": 8
-  },
-  {
     "player": "Mohammed",
     "score": 498,
     "diff_level": "Easy",
@@ -160,19 +152,35 @@
     "matched_pairs": 6
   },
   {
-    "player": "kkk",
-    "score": 500,
+    "player": "Marwa",
+    "score": 1160,
+    "diff_level": "Medium",
+    "attempts": 19,
+    "taken_time": 44.27,
+    "matched_pairs": 8
+  },
+  {
+    "player": "Maroo",
+    "score": 2518,
+    "diff_level": "Hard",
+    "attempts": 30,
+    "taken_time": 75.58,
+    "matched_pairs": 12
+  },
+  {
+    "player": "Marwa",
+    "score": 520,
     "diff_level": "Easy",
-    "attempts": 11,
-    "taken_time": 20.69,
+    "attempts": 10,
+    "taken_time": 19.17,
     "matched_pairs": 6
   },
   {
-    "player": "jj",
-    "score": 1240,
+    "player": "Doha",
+    "score": 1199,
     "diff_level": "Medium",
-    "attempts": 17,
-    "taken_time": 39.86,
+    "attempts": 18,
+    "taken_time": 41.75,
     "matched_pairs": 8
   }
 ]
